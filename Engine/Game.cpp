@@ -25,7 +25,8 @@ Game::Game( MainWindow& wnd )
 	:
 	wnd( wnd ),
 	gfx( wnd ),
-	brick(RectF(Vec2(40.0f, 40.0f), 40.0f, 20.0f), Colors::Blue)
+	brick(RectF(Vec2(40.0f, 40.0f), 40.0f, 20.0f), Colors::Blue),
+	ball(Vec2(400.0f, 300.0f), Vec2(0.0f, 0.0f))
 {
 }
 
@@ -44,4 +45,5 @@ void Game::UpdateModel()
 void Game::ComposeFrame()
 {
 	brick.Draw(gfx);
+	ball.Draw(gfx);
 }
