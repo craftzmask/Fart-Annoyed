@@ -10,6 +10,7 @@ public:
 	RectF(const Vec2& topLeft, float width, float height);
 	bool IsOverlappedWith(const RectF& other) const;
 	static RectF FromCenter(const Vec2& pos, float halfWidth, float halfHeight);
+	RectF GetExpanded(float padding) const;
 public:
 	float top;
 	float bottom;

@@ -35,3 +35,8 @@ RectF RectF::FromCenter(const Vec2& pos, float halfWidth, float halfHeight)
 	const Vec2 bottomRight(pos.x + halfWidth, pos.y + halfHeight);
 	return RectF(topLeft, bottomRight);
 }
+
+RectF RectF::GetExpanded(float padding) const
+{
+	return RectF(left + padding, right - padding, top + padding, bottom - padding);
+}

@@ -15,5 +15,6 @@ public:
 private:
 	RectF rect;
 	Color c;
+	static constexpr float padding = 1.0f;
 	bool destroyed = false;
 };

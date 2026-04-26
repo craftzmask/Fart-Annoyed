@@ -70,6 +70,7 @@ void Game::UpdateModel()
 		if (brick.TestBallCollision(ball))
 		{
 			brickSound.Play();
+			break;
 		}
 	}
 }
