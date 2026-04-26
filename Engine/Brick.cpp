@@ -17,22 +17,13 @@ void Brick::Draw(Graphics& gfx)
 
 bool Brick::TestBallCollision(Ball& ball)
 {
-	if (destroyed)
+	if (!destroyed && rect.IsOverlappedWith(ball.GetRect()))
 	{
-		return false;
-	}
-
-	const RectF ballRect = ball.GetRect();
-	if (
-		rect.left <= ballRect.right &&
-		rect.right >= ballRect.left &&
-		rect.top <= ballRect.bottom && 
-		rect.bottom >= ballRect.top
-	) {
 		ball.RebounceY();
 		destroyed = true;
+		return true;
 	}
 
-	return destroyed;
+	return false;
 
 }

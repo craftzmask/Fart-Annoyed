@@ -20,6 +20,15 @@ RectF::RectF(const Vec2& topLeft, float width, float height)
 {
 }
 
+bool RectF::IsOverlappedWith(const RectF& other) const
+{
+	return 
+		left <= other.right &&
+		right >= other.left &&
+		top <= other.bottom &&
+		bottom >= other.top;
+}
+
 RectF RectF::FromCenter(const Vec2& pos, float halfWidth, float halfHeight)
 {
 	const Vec2 topLeft(pos.x - halfWidth, pos.y - halfHeight);
