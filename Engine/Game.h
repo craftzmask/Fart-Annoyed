@@ -26,6 +26,7 @@
 #include "Brick.h"
 #include "Ball.h"
 #include "FrameTimer.h"
+#include "Sound.h"
 
 class Game
 {
@@ -49,5 +50,6 @@ private:
 	Ball ball;
 	RectF walls;
 	FrameTimer ft;
+	Sound brickSound;
 	/********************************/
 };

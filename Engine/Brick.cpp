@@ -17,9 +17,12 @@ void Brick::Draw(Graphics& gfx)
 
 bool Brick::TestBallCollision(Ball& ball)
 {
+	if (destroyed)
+	{
+		return false;
+	}
+
 	const RectF ballRect = ball.GetRect();
-
-
 	if (
 		rect.left <= ballRect.right &&
 		rect.right >= ballRect.left &&
