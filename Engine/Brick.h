@@ -2,14 +2,17 @@
 #include "Graphics.h"
 #include "Colors.h"
 #include "RectF.h"
+#include "Ball.h"
 
 class Brick
 {
 public:
 	Brick(const RectF& rect, Color c);
 	void Draw(Graphics& gfx);
+	bool TestBallCollision(Ball& ball);
 
 private:
 	RectF rect;
 	Color c;
+	bool destroyed = false;
 };

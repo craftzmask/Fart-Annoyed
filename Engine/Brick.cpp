@@ -9,5 +9,27 @@ Brick::Brick(const RectF& rect, Color c)
 
 void Brick::Draw(Graphics& gfx)
 {
-	gfx.DrawRect(rect, c);
+	if (!destroyed)
+	{
+		gfx.DrawRect(rect, c);
+	}
+}
+
+bool Brick::TestBallCollision(Ball& ball)
+{
+	const RectF ballRect = ball.GetRect();
+
+
+	if (
+		rect.left <= ballRect.right &&
+		rect.right >= ballRect.left &&
+		rect.top <= ballRect.bottom && 
+		rect.bottom >= ballRect.top
+	) {
+		ball.RebounceY();
+		destroyed = true;
+	}
+
+	return destroyed;
+
 }

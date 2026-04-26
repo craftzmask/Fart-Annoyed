@@ -9,7 +9,9 @@ public:
 	bool DoWallsCollision(const RectF& walls);
 	void Draw(Graphics& gfx);
 	void Update(float dt);
-
+	void RebounceX();
+	void RebounceY();
+	RectF GetRect() const;
 private:
 	Vec2 pos; // pos center
 	Vec2 vel;

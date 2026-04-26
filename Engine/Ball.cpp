@@ -10,7 +10,7 @@ Ball::Ball(const Vec2& pos, const Vec2& vel)
 
 bool Ball::DoWallsCollision(const RectF& walls)
 {
-	const RectF rect = RectF::FromCenter(pos, radius, radius);
+	const RectF rect = GetRect();
 	
 	bool collided = false;
 	if (rect.left < walls.left)
@@ -50,4 +50,19 @@ void Ball::Draw(Graphics& gfx)
 void Ball::Update(float dt)
 {
 	pos += vel * dt;
+}
+
+void Ball::RebounceX()
+{
+	vel.x = -vel.x;
+}
+
+void Ball::RebounceY()
+{
+	vel.y = -vel.y;
+}
+
+RectF Ball::GetRect() const
+{
+	return RectF::FromCenter(pos, radius, radius);
 }

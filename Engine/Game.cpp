@@ -25,8 +25,8 @@ Game::Game( MainWindow& wnd )
 	:
 	wnd( wnd ),
 	gfx( wnd ),
-	brick(RectF(Vec2(40.0f, 40.0f), 40.0f, 20.0f), Colors::Blue),
-	ball(Vec2(400.0f, 300.0f), Vec2(100.0f, 100.0f)),
+	brick(RectF(Vec2(40.0f, 40.0f), 400.0f, 40.0f), Colors::Blue),
+	ball(Vec2(400.0f, 300.0f), Vec2(300.0f, 300.0f)),
 	walls(0.0f, float(Graphics::ScreenWidth), 0.0f, float(Graphics::ScreenHeight))
 {
 }
@@ -42,8 +42,11 @@ void Game::Go()
 void Game::UpdateModel()
 {
 	const float dt = ft.Mark();
+	
 	ball.Update(dt);
 	ball.DoWallsCollision(walls);
+
+	brick.TestBallCollision(ball);
 }
 
 void Game::ComposeFrame()
