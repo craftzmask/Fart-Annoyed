@@ -16,33 +16,33 @@ bool Ball::DoWallsCollision(const RectF& walls)
 	if (rect.left < walls.left)
 	{
 		pos.x += walls.left - rect.left;
-		vel.x = -vel.x;
+		RebounceX();
 		collided = true;
 	}
 	else if (rect.right >= walls.right)
 	{
 		pos.x -= rect.right - walls.right;
-		vel.x = -vel.x;
+		RebounceX();
 		collided = true;
 	}
 
 	if (rect.top < walls.top)
 	{
 		pos.y += walls.top - rect.top;
-		vel.y = -vel.y;
+		RebounceY();
 		collided = true;
 	}
 	else if (rect.bottom >= walls.bottom)
 	{
 		pos.y -= rect.bottom - walls.bottom;
-		vel.y = -vel.y;
+		RebounceY();
 		collided = true;
 	}
 
 	return collided;
 }
 
-void Ball::Draw(Graphics& gfx)
+void Ball::Draw(Graphics& gfx) const
 {
 	SpriteCodex::DrawBall(pos, gfx);
 }
