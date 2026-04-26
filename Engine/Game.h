@@ -46,7 +46,10 @@ private:
 	Graphics gfx;
 	/********************************/
 	/*  User Variables              */
-	Brick brick;
+	static constexpr int nBrickColumn = 12;
+	static constexpr int nBrickRow = 4;
+	static constexpr int nBricks = nBrickColumn * nBrickRow;
+	Brick bricks[nBricks];
 	Ball ball;
 	RectF walls;
 	FrameTimer ft;

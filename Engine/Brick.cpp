@@ -7,7 +7,7 @@ Brick::Brick(const RectF& rect, Color c)
 {
 }
 
-void Brick::Draw(Graphics& gfx)
+void Brick::Draw(Graphics& gfx) const
 {
 	if (!destroyed)
 	{

@@ -25,11 +25,29 @@ Game::Game( MainWindow& wnd )
 	:
 	wnd( wnd ),
 	gfx( wnd ),
-	brick(RectF(Vec2(40.0f, 40.0f), 400.0f, 40.0f), Colors::Blue),
 	ball(Vec2(400.0f, 300.0f), Vec2(300.0f, 300.0f)),
 	walls(0.0f, float(Graphics::ScreenWidth), 0.0f, float(Graphics::ScreenHeight)),
 	brickSound(L"Sounds\\arkbrick.wav")
 {
+	const Vec2 topLeft(40.0f, 40.0f);
+	const float brickWidth = 60.0f;
+	const float brickHeight = 30.0f;
+
+	const Color brickColors[4] = {
+		Colors::Blue,
+		Colors::Green,
+		Colors::Red,
+		Colors::Yellow
+	};
+
+	for (int y = 0; y < nBrickRow; y++)
+	{
+		for (int x = 0; x < nBrickColumn; x++)
+		{
+			const Vec2 pos(topLeft + Vec2(x * brickWidth, y * brickHeight));
+			bricks[x + nBrickColumn * y] = Brick(RectF(pos, brickWidth, brickHeight), brickColors[y]);
+		}
+	}
 }
 
 void Game::Go()
@@ -47,14 +65,21 @@ void Game::UpdateModel()
 	ball.Update(dt);
 	ball.DoWallsCollision(walls);
 
-	if (brick.TestBallCollision(ball))
+	for (Brick& brick : bricks)
 	{
-		brickSound.Play();
+		if (brick.TestBallCollision(ball))
+		{
+			brickSound.Play();
+		}
 	}
 }
 
 void Game::ComposeFrame()
 {
-	brick.Draw(gfx);
+	for (const Brick& brick : bricks)
+	{
+		brick.Draw(gfx);
+	}
+
 	ball.Draw(gfx);
 }
