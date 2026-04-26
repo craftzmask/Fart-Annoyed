@@ -19,3 +19,10 @@ RectF::RectF(const Vec2& topLeft, float width, float height)
 	RectF(topLeft, Vec2(topLeft.x + width, topLeft.y + height))
 {
 }
+
+RectF RectF::FromCenter(const Vec2& pos, float halfWidth, float halfHeight)
+{
+	const Vec2 topLeft(pos.x - halfWidth, pos.y - halfHeight);
+	const Vec2 bottomRight(pos.x + halfWidth, pos.y + halfHeight);
+	return RectF(topLeft, bottomRight);
+}
