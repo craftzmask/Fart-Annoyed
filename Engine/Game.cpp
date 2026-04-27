@@ -27,7 +27,9 @@ Game::Game( MainWindow& wnd )
 	gfx( wnd ),
 	ball(Vec2(400.0f, 300.0f), Vec2(300.0f, 300.0f)),
 	walls(0.0f, float(Graphics::ScreenWidth), 0.0f, float(Graphics::ScreenHeight)),
-	brickSound(L"Sounds\\arkbrick.wav")
+	pad(Vec2(400.0f, 530.0f), Vec2(300.0f, 0.0f)),
+	brickSound(L"Sounds\\arkbrick.wav"),
+	padSound(L"Sounds\\arkpad.wav")
 {
 	const Vec2 topLeft(40.0f, 40.0f);
 	const float brickWidth = 60.0f;
@@ -62,6 +64,13 @@ void Game::UpdateModel()
 {
 	const float dt = ft.Mark();
 	
+	pad.Update(wnd.kbd, dt);
+	pad.DoWallsCollision(walls);
+	if (pad.TestBallCollision(ball))
+	{
+		padSound.Play();
+	}
+
 	ball.Update(dt);
 	ball.DoWallsCollision(walls);
 
@@ -83,4 +92,5 @@ void Game::ComposeFrame()
 	}
 
 	ball.Draw(gfx);
+	pad.Draw(gfx);
 }

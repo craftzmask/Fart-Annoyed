@@ -25,6 +25,7 @@
 #include "Graphics.h"
 #include "Brick.h"
 #include "Ball.h"
+#include "Paddle.h"
 #include "FrameTimer.h"
 #include "Sound.h"
 
@@ -52,7 +53,9 @@ private:
 	Brick bricks[nBricks];
 	Ball ball;
 	RectF walls;
+	Paddle pad;
 	FrameTimer ft;
 	Sound brickSound;
+	Sound padSound;
 	/********************************/
 };
