@@ -26,7 +26,9 @@ bool Paddle::DoWallsCollision(const RectF& walls)
 
 void Paddle::Draw(Graphics& gfx) const
 {
-	gfx.DrawRect(GetRect(), color);
+	const RectF rect = GetRect();
+	gfx.DrawRect(rect, wingColor);
+	gfx.DrawRect(RectF(rect.left + wingWidth, rect.right - wingWidth, rect.top, rect.bottom), color);
 }
 
 void Paddle::Update(const Keyboard& kbd, float dt)

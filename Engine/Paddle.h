@@ -19,6 +19,8 @@ private:
 	Vec2 pos; // pos center
 	Vec2 vel;
 	static constexpr Color color = Colors::White;
+	static constexpr Color wingColor = Colors::Red;
 	static constexpr float width = 80.0f;
 	static constexpr float height = 25.0f;
+	static constexpr float wingWidth = 10.0f;
 };
