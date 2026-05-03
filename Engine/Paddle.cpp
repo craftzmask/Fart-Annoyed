@@ -46,7 +46,7 @@ void Paddle::Update(const Keyboard& kbd, float dt)
 bool Paddle::TestBallCollision(Ball& ball) const
 {
 	const RectF rect = GetRect();
-	if (rect.IsOverlappedWith(ball.GetRect()))
+	if (rect.IsOverlappedWith(ball.GetRect()) && ball.GetVel().y > 0)
 	{
 		ball.RebounceY();
 		return true;
