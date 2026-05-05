@@ -13,6 +13,8 @@ public:
 	void RebounceY();
 	RectF GetRect() const;
 	Vec2 GetVel() const;
+	Vec2 GetPos() const;
+	void SetVel(const Vec2& vel);
 private:
 	Vec2 pos; // pos center
 	Vec2 vel;

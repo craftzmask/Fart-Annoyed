@@ -1,4 +1,5 @@
 #include "Paddle.h"
+#include <algorithm>
 
 Paddle::Paddle(const Vec2& pos, const Vec2& vel)
 	:
@@ -46,14 +47,36 @@ void Paddle::Update(const Keyboard& kbd, float dt)
 bool Paddle::TestBallCollision(Ball& ball) const
 {
 	const RectF rect = GetRect();
-	if (rect.IsOverlappedWith(ball.GetRect()) && ball.GetVel().y > 0)
+	const RectF ballRect = ball.GetRect();
+	const Vec2 ballVel = ball.GetVel();
+
+	if (rect.IsOverlappedWith(ballRect) && ballVel.y > 0)
 	{
-		ball.RebounceY();
+		const float speed = ballVel.GetLength();
+		Vec2 dir = ballVel.GetNormalized();
+		
+		dir.y = -dir.y;
+
+		const float paddleHalfWidth = width / 2.0f;
+		const float paddleCenter = rect.left + paddleHalfWidth;
+
+		const Vec2 ballPos = ball.GetPos();
+		
+		const float offset = ballPos.x - paddleCenter;
+		const float ratio = std::clamp(offset / paddleHalfWidth, -1.0f, 1.0f);
+
+		const float bendConstant = 0.75f;
+
+		dir.x += ratio * bendConstant;
+
+		dir = dir.GetNormalized();
+
+		ball.SetVel(dir * speed);
+
 		return true;
 	}
 
 	return false;
-
 }
 
 RectF Paddle::GetRect() const

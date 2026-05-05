@@ -71,3 +71,13 @@ Vec2 Ball::GetVel() const
 {
 	return vel;
 }
+
+Vec2 Ball::GetPos() const
+{
+	return pos;
+}
+
+void Ball::SetVel(const Vec2& vel)
+{
+	this->vel = vel;
+}
