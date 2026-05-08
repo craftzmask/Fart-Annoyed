@@ -52,6 +52,14 @@ bool Paddle::TestBallCollision(Ball& ball) const
 
 	if (rect.IsOverlappedWith(ballRect) && ballVel.y > 0)
 	{
+		// Test side collision
+		const Vec2 ballPos = ball.GetPos();
+		if (ballPos.x < rect.left || ballPos.x > rect.right)
+		{
+			ball.RebounceX();
+			return true;
+		}
+
 		const float speed = ballVel.GetLength();
 		Vec2 dir = ballVel.GetNormalized();
 		
@@ -59,8 +67,6 @@ bool Paddle::TestBallCollision(Ball& ball) const
 
 		const float paddleHalfWidth = width / 2.0f;
 		const float paddleCenter = rect.left + paddleHalfWidth;
-
-		const Vec2 ballPos = ball.GetPos();
 		
 		const float offset = ballPos.x - paddleCenter;
 		const float ratio = std::clamp(offset / paddleHalfWidth, -1.0f, 1.0f);
