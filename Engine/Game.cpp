@@ -82,15 +82,18 @@ void Game::UpdateModel()
 			break;
 		}
 	}
-	
-	if (wnd.kbd.KeyIsPressed(VK_SPACE))
+
+	if (!isGameStarted)
 	{
-		// Init ball velocity once
-		const Vec2 ballVel = ball.GetVel();
-		if (ballVel.x == 0 && ballVel.y == 0)
+		if (wnd.kbd.KeyIsPressed(VK_SPACE))
 		{
-			ball.SetVel(Vec2(300.0f, -300.0f));
+			// Init ball velocity once
+			ball.SetVel(Vec2(100.0f, -300.0f));
+			isGameStarted = true;
 		}
+		
+		// When the game has not started, move the ball along with paddle
+		ball.SetPos({ pad.GetPos().x, ball.GetPos().y });
 	}
 }
 

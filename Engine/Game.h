@@ -57,5 +57,6 @@ private:
 	FrameTimer ft;
 	Sound brickSound;
 	Sound padSound;
+	bool isGameStarted = false;
 	/********************************/
 };

@@ -14,6 +14,7 @@ public:
 	RectF GetRect() const;
 	Vec2 GetVel() const;
 	Vec2 GetPos() const;
+	void SetPos(const Vec2& pos);
 	void SetVel(const Vec2& vel);
 private:
 	Vec2 pos; // pos center

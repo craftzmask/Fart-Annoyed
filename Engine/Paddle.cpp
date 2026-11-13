@@ -89,3 +89,8 @@ RectF Paddle::GetRect() const
 {
 	return RectF::FromCenter(pos, width / 2, height / 2);
 }
+
+Vec2 Paddle::GetPos() const
+{
+	return pos;
+}

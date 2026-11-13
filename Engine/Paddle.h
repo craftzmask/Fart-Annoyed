@@ -14,6 +14,7 @@ public:
 	void Update(const Keyboard& kbd, float dt);
 	bool TestBallCollision(Ball& ball) const;
 	RectF GetRect() const;
+	Vec2 GetPos() const;
 
 private:
 	Vec2 pos; // pos center
