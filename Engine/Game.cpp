@@ -25,7 +25,7 @@ Game::Game( MainWindow& wnd )
 	:
 	wnd( wnd ),
 	gfx( wnd ),
-	ball(Vec2(400.0f, 300.0f), Vec2(300.0f, 300.0f)),
+	ball(Vec2(400.0f, 510.0f), Vec2(0.0f, 0.0f)),
 	walls(0.0f, float(Graphics::ScreenWidth), 0.0f, float(Graphics::ScreenHeight)),
 	pad(Vec2(400.0f, 530.0f), Vec2(300.0f, 0.0f)),
 	brickSound(L"Sounds\\arkbrick.wav"),
@@ -80,6 +80,16 @@ void Game::UpdateModel()
 		{
 			brickSound.Play();
 			break;
+		}
+	}
+	
+	if (wnd.kbd.KeyIsPressed(VK_SPACE))
+	{
+		// Init ball velocity once
+		const Vec2 ballVel = ball.GetVel();
+		if (ballVel.x == 0 && ballVel.y == 0)
+		{
+			ball.SetVel(Vec2(300.0f, -300.0f));
 		}
 	}
 }
