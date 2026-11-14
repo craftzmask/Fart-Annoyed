@@ -58,5 +58,6 @@ private:
 	Sound brickSound;
 	Sound padSound;
 	bool isGameStarted = false;
+	bool isGameOver = false;
 	/********************************/
 };

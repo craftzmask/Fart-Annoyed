@@ -20,6 +20,7 @@
  ******************************************************************************************/
 #include "MainWindow.h"
 #include "Game.h"
+#include "SpriteCodex.h"
 
 Game::Game( MainWindow& wnd )
 	:
@@ -62,38 +63,46 @@ void Game::Go()
 
 void Game::UpdateModel()
 {
-	const float dt = ft.Mark();
-	
-	pad.Update(wnd.kbd, dt);
-	pad.DoWallsCollision(walls);
-	if (pad.TestBallCollision(ball))
+	if (!isGameOver)
 	{
-		padSound.Play();
-	}
+		const float dt = ft.Mark();
 
-	ball.Update(dt);
-	ball.DoWallsCollision(walls);
-
-	for (Brick& brick : bricks)
-	{
-		if (brick.TestBallCollision(ball))
+		pad.Update(wnd.kbd, dt);
+		pad.DoWallsCollision(walls);
+		if (pad.TestBallCollision(ball))
 		{
-			brickSound.Play();
-			break;
+			padSound.Play();
 		}
-	}
 
-	if (!isGameStarted)
-	{
-		if (wnd.kbd.KeyIsPressed(VK_SPACE))
+		ball.Update(dt);
+		ball.DoWallsCollision(walls);
+
+		for (Brick& brick : bricks)
 		{
-			// Init ball velocity once
-			ball.SetVel(Vec2(100.0f, -300.0f));
-			isGameStarted = true;
+			if (brick.TestBallCollision(ball))
+			{
+				brickSound.Play();
+				break;
+			}
 		}
-		
-		// When the game has not started, move the ball along with paddle
-		ball.SetPos({ pad.GetPos().x, ball.GetPos().y });
+
+		if (ball.GetRect().bottom == gfx.ScreenHeight)
+		{
+			isGameOver = true;
+		}
+
+		if (!isGameStarted)
+		{
+			if (wnd.kbd.KeyIsPressed(VK_SPACE))
+			{
+				// Init ball velocity once
+				ball.SetVel(Vec2(100.0f, -300.0f));
+				isGameStarted = true;
+			}
+
+			// When the game has not started, move the ball along with paddle
+			ball.SetPos({ pad.GetPos().x, ball.GetPos().y });
+		}
 	}
 }
 
@@ -106,4 +115,9 @@ void Game::ComposeFrame()
 
 	ball.Draw(gfx);
 	pad.Draw(gfx);
+
+	if (isGameOver)
+	{
+		SpriteCodex::DrawGameOver(358, 268, gfx);
+	}
 }
