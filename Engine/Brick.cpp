@@ -22,6 +22,12 @@ bool Brick::CheckBallCollision(const Ball& ball) const
 
 void Brick::ExecuteBallCollision(Ball& ball)
 {
+	const Vec2 ballPos = ball.GetPos();
+	if (ballPos.x <= rect.left || ballPos.x >= rect.right)
+	{
+		ball.RebounceX();
+	}
+
 	ball.RebounceY();
 	destroyed = true;
 }
