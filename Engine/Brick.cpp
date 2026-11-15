@@ -15,15 +15,18 @@ void Brick::Draw(Graphics& gfx) const
 	}
 }
 
-bool Brick::TestBallCollision(Ball& ball)
+bool Brick::CheckBallCollision(const Ball& ball) const
 {
-	if (!destroyed && rect.GetExpanded(padding).IsOverlappedWith(ball.GetRect()))
-	{
-		ball.RebounceY();
-		destroyed = true;
-		return true;
-	}
+	return !destroyed && rect.GetExpanded(padding).IsOverlappedWith(ball.GetRect());
+}
 
-	return false;
+void Brick::ExecuteBallCollision(Ball& ball)
+{
+	ball.RebounceY();
+	destroyed = true;
+}
 
+Vec2 Brick::GetCenter() const
+{
+	return Vec2((rect.right - rect.left) / 2.0f, (rect.bottom - rect.top) / 2.0f);
 }

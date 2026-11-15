@@ -77,13 +77,38 @@ void Game::UpdateModel()
 		ball.Update(dt);
 		ball.DoWallsCollision(walls);
 
-		for (Brick& brick : bricks)
+		// Prevent both bricks being destroyed at once
+		bool collisionHappened = false;
+		int brickToBeDestroyedIndex = -1;
+		float oldCollisionDist = -1.0f;
+
+		for (int i = 0; i < nBricks; i++)
 		{
-			if (brick.TestBallCollision(ball))
+			if (bricks[i].CheckBallCollision(ball))
 			{
-				brickSound.Play();
-				break;
+				const float newCollisionDist = (ball.GetPos() - bricks[i].GetCenter()).GetLengthSq();
+				if (collisionHappened)
+				{
+					// If collision happened before, then we will destroy the closest brick to the ball
+					if (newCollisionDist < oldCollisionDist)
+					{
+						brickToBeDestroyedIndex = i;
+						oldCollisionDist = newCollisionDist;
+					}
+				}
+				else
+				{
+					collisionHappened = true;
+					brickToBeDestroyedIndex = i;
+					oldCollisionDist = newCollisionDist;
+				}
 			}
+		}
+
+		if (collisionHappened)
+		{
+			bricks[brickToBeDestroyedIndex].ExecuteBallCollision(ball);
+			brickSound.Play();
 		}
 
 		if (ball.GetRect().bottom == gfx.ScreenHeight)
