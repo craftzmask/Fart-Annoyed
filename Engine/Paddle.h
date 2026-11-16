@@ -12,7 +12,7 @@ public:
 	bool DoWallsCollision(const RectF& walls);
 	void Draw(Graphics& gfx) const;
 	void Update(const Keyboard& kbd, float dt);
-	bool TestBallCollision(Ball& ball) const;
+	bool TestBallCollision(Ball& ball);
 	RectF GetRect() const;
 	Vec2 GetPos() const;
 
@@ -24,4 +24,5 @@ private:
 	static constexpr float width = 80.0f;
 	static constexpr float height = 25.0f;
 	static constexpr float wingWidth = 10.0f;
+	bool collided = false;
 };

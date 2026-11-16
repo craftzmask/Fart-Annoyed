@@ -71,6 +71,7 @@ void Game::UpdateModel()
 		pad.DoWallsCollision(walls);
 		if (pad.TestBallCollision(ball))
 		{
+			padSound.StopAll();
 			padSound.Play();
 		}
 

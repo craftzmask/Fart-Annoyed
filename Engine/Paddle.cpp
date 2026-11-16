@@ -44,7 +44,7 @@ void Paddle::Update(const Keyboard& kbd, float dt)
 	}
 }
 
-bool Paddle::TestBallCollision(Ball& ball) const
+bool Paddle::TestBallCollision(Ball& ball)
 {
 	const RectF rect = GetRect();
 	const RectF ballRect = ball.GetRect();
@@ -52,6 +52,11 @@ bool Paddle::TestBallCollision(Ball& ball) const
 
 	if (rect.IsOverlappedWith(ballRect) && ballVel.y > 0)
 	{
+		if (collided)
+		{
+			return true;
+		}
+
 		// Test side collision
 		const Vec2 ballPos = ball.GetPos();
 		if (ballPos.x < rect.left || ballPos.x > rect.right)
@@ -79,7 +84,13 @@ bool Paddle::TestBallCollision(Ball& ball) const
 
 		ball.SetVel(dir * speed);
 
+		collided = true;
+
 		return true;
+	}
+	else
+	{
+		collided = false;
 	}
 
 	return false;
