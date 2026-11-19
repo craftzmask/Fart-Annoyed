@@ -62,6 +62,7 @@ bool Paddle::TestBallCollision(Ball& ball)
 		if (ballPos.x < rect.left || ballPos.x > rect.right)
 		{
 			ball.RebounceX();
+			collided = true;
 			return true;
 		}
 
